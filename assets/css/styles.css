@@ -1,0 +1,268 @@
+/* =========================================================
+   Estética Alagón — Estilos personalizados
+   ========================================================= */
+
+:root {
+  --blush:        #E9C4CE;   
+  --blush-deep:   #D9A3B2;   
+  --lavender:     #CBBCE0;  
+  --lavender-deep:#A98FCB;   
+  --cream:        #FBF6F4;   
+  --cream-2:      #F6EEEA;   
+  --ink:          #4A3B43;   
+  --ink-soft:     #7A6A72;   
+  --white:        #FFFFFF;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: 'Raleway', system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: 'Lora', Georgia, serif;
+}
+
+/* Wordmark de marca VELÉA (sans, con subrayado dorado como el logo) */
+.brand {
+  font-family: 'Raleway', system-ui, sans-serif;
+  position: relative;
+  white-space: nowrap;
+}
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -3px;
+  height: 1.5px;
+  background: var(--gold, #C2A36B);
+  opacity: .9;
+}
+
+/* línea de lectura cómoda */
+.measure { max-width: 60ch; }
+
+/* ---------- Selección de texto ---------- */
+::selection {
+  background: var(--lavender);
+  color: var(--ink);
+}
+
+/* ---------- Scrollbar sutil ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--cream-2); }
+::-webkit-scrollbar-thumb {
+  background: var(--blush);
+  border-radius: 999px;
+  border: 2px solid var(--cream-2);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--blush-deep); }
+
+/* =========================================================
+   Animaciones de entrada (scroll reveal)
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1),
+              transform .8s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* retardos escalonados */
+.reveal[data-delay="1"] { transition-delay: .08s; }
+.reveal[data-delay="2"] { transition-delay: .16s; }
+.reveal[data-delay="3"] { transition-delay: .24s; }
+.reveal[data-delay="4"] { transition-delay: .32s; }
+.reveal[data-delay="5"] { transition-delay: .40s; }
+
+/* =========================================================
+   Decoración: blobs flotantes suaves del hero
+   ========================================================= */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: .55;
+  pointer-events: none;
+  animation: float 14s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(18px, -22px) scale(1.06); }
+  66%      { transform: translate(-16px, 14px) scale(.96); }
+}
+
+/* gradiente animado muy lento del hero */
+.hero-gradient {
+  background: linear-gradient(120deg, #FBF6F4 0%, #F7ECEF 38%, #F1ECF7 72%, #FBF6F4 100%);
+  background-size: 200% 200%;
+  animation: drift 22s ease infinite;
+}
+@keyframes drift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================================
+   Tarjetas de servicio
+   ========================================================= */
+.service-card {
+  transition: transform .4s cubic-bezier(.2,.7,.2,1),
+              box-shadow .4s ease,
+              border-color .4s ease;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 50px -24px rgba(169, 143, 203, .45);
+  border-color: var(--lavender);
+}
+.service-card:hover .service-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+.service-icon { transition: transform .4s ease; }
+
+/* =========================================================
+   Galería
+   ========================================================= */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+.gallery-item img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* =========================================================
+   Botones
+   ========================================================= */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg);
+  transition: left .7s ease;
+}
+.btn-shine:hover::after { left: 130%; }
+
+/* underline animado para enlaces de nav */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 2px;
+  background: var(--lavender-deep);
+  transition: width .3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after { width: 100%; }
+
+/* =========================================================
+   Carrusel 3D circular de trabajos (hero)
+   9 imágenes redondas en anillo, giro lento automático
+   ========================================================= */
+.carousel3d {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 44vw, 500px);
+  perspective: 1150px;
+  --card: 158px;     /* diámetro de cada imagen */
+  --radius: 218px;   /* radio del anillo        */
+  --angle: 40deg;    /* 360 / 9 imágenes        */
+}
+.carousel3d__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card);
+  height: var(--card);
+  margin: calc(var(--card) / -2) 0 0 calc(var(--card) / -2);
+  transform-style: preserve-3d;
+  animation: spin3d 38s linear infinite;   /* velocidad baja */
+}
+.carousel3d:hover .carousel3d__ring { animation-play-state: paused; }
+
+.carousel3d__card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 16px 34px -14px rgba(74, 59, 67, .55);
+  transform: rotateY(calc(var(--i) * var(--angle))) translateZ(var(--radius));
+}
+.carousel3d__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes spin3d {
+  from { transform: rotateX(-16deg) rotateY(0deg); }
+  to   { transform: rotateX(-16deg) rotateY(360deg); }
+}
+@media (max-width: 1024px) {
+  .carousel3d { --card: 142px; --radius: 196px; }
+}
+@media (max-width: 640px) {
+  .carousel3d { --card: 116px; --radius: 160px; perspective: 900px; }
+}
+
+/* =========================================================
+   Botón flotante de WhatsApp
+   ========================================================= */
+.whatsapp-fab {
+  animation: pulse-soft 2.6s ease-in-out infinite;
+}
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .35); }
+  50%      { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+}
+
+/* =========================================================
+   Accesibilidad: respeta reduce-motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .blob,
+  .hero-gradient,
+  .whatsapp-fab,
+  .carousel3d__ring { animation: none !important; }
+  .carousel3d__ring { transform: rotateX(-16deg) rotateY(-12deg); }
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+  }
+}
